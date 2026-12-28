@@ -1,11 +1,28 @@
 {
-  "release-type": "node",
-  "package-name": "pickomino-frontend",
   "include-component-in-tag": false,
   "packages": {
-    "frontend": {
-      "release-type": "node",
-      "package-name": "pickomino-frontend"
+    ".": {
+      "release-type": "simple",
+      "package-name": "pickomino",
+      "changelog-path": "frontend/CHANGELOG.md",
+      "exclude-paths": [".github", ".devcontainer"],
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "frontend/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "frontend/package-lock.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "frontend/package-lock.json",
+          "jsonpath": "$.packages[''].version"
+        }
+      ]
     }
   }
 }
